@@ -1,0 +1,125 @@
+#include <stdio.h>
+int main()
+{
+    int category,type,cheese,topping,water,cwater,ketchup,cketchup,drink,cdrink,take;
+    float c1,c2,c3,c4,c5,c6,c7,cost;
+    float gst;
+    printf("Pizza categories \n1.Normal \n2.Deluxe");
+    printf("\nEnter your choice[1 or 2]:");
+    scanf("%d",&category);
+    if (category==1)
+        {
+            printf("Pizza Types \n1.veg \n2.non veg");
+            printf("\nEnter your choice[1 or 2]:");
+            scanf("%d",&type);
+            if (type==1)
+                {
+                    cost =300;
+                   c1=cost;
+                }
+            else if(type==2)
+                {
+                    cost=400;
+                    c1=cost;
+                }
+        }
+    else if(category==2)
+        {
+           printf("Pizza Types \n1.veg \n2.non veg");
+            printf("\nEnter your choice[1 or 2]:");
+            scanf("%d",&type);
+            if (type==1)
+                {
+                    cost =600;
+                    c1=cost;
+                }
+            else if(type==2)
+                {
+                    cost=800;
+                    c1=cost;
+                }
+        }
+    printf("Extra cheese?[1.yes or 2.No]");
+    scanf("%d",&cheese);
+    if (cheese==1)
+        {
+            cost=cost+100;
+            c2=100;
+        }
+    printf("Extra Topping?[1.yes or 2.No]");
+    scanf("%d",&topping);
+    if (topping==1)
+        {
+            cost=cost+100;
+            c3=100;
+        }
+    printf("Do you want water bottles?[1.yes or 2.No]");
+    scanf("%d",&water);
+    if (water==1)
+        {
+            printf("How many bottles needed");
+            scanf("%d",&cwater);
+            cost=cost+(cwater*20);
+            c4=cwater*20;
+        }
+    printf("Do you want ketchup?[1.yes or 2.No]");
+    scanf("%d",&ketchup);
+    if (ketchup==1)
+        {
+            printf("How many ketchups needed");
+            scanf("%d",&cketchup);
+            cost=cost+(cketchup*5);
+            c5=cketchup*5;
+        }
+    printf("Do you want softdrinks?[1.yes or 2.No]");
+    scanf("%d",&drink);
+    if (drink==1)
+        {
+            printf("How many drink needed");
+            scanf("%d",&cdrink);
+            cost=cost+(cdrink*75);
+            c6=cdrink*75;
+        }
+    printf("Is it a take away?[1.yes or 2.No]");
+    scanf("%d",&take);
+    if (take==1)
+        {
+            cost=cost+20;
+            c7=20;
+        }
+    printf("-------------------------------");
+    printf("\n****Pizza Bill Generator****");
+    printf("\n------------------------------");
+    printf("\nBase Price             =%.1f",c1);
+    if (cheese==1)
+        {
+            printf("\nExtra cheese           =%.1f",c2);
+        }
+    if (topping==1)
+        {
+            printf("\nExtra Toppings         =%.1f",c3);
+        }
+    if (water==1)
+        {
+            printf("\nWater bottles          =%.1f",c4);
+        }
+    if (ketchup==1)
+        {
+            printf("\nKetchup Packets        =%.1f",c5);
+        }
+    if (drink==1)
+        {
+            printf("\nSoft drinks            =%.1f",c6);
+        }
+    if (take==1)
+        {
+            printf("\nTake away charges      =%.1f",c7);
+        }
+    printf("\n------------------------------");
+    printf("\nTotal Charges           =%.1f",cost);
+    gst=(18*cost)/100;
+    printf("\nGST charges            =%.2f",gst);
+    printf("\n------------------------------");
+    printf("\nNet Payable Amount     =%.2f",cost+gst);
+    return 0;
+}
